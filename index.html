@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Reel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <header class="top">
+    <h1>Player Reel</h1>
+    <p>Fill in the song, press play, record the canvas.</p>
+  </header>
+
+  <section>
+    <h2>Song</h2>
+    <div class="search">
+      <input id="songQuery" type="search" autocomplete="off" placeholder="Type a song name (and artist), press Enter">
+      <button id="songSearch" type="button">Find</button>
+    </div>
+    <p id="songStatus" class="hint"></p>
+    <ul id="songResults" hidden></ul>
+    <label>Title <input id="title" type="text" autocomplete="off"></label>
+    <label>Artist <input id="artist" type="text" autocomplete="off"></label>
+    <label>Album <input id="album" type="text" autocomplete="off"></label>
+    <div class="file-row">
+      <label class="file">Cover image<input id="coverFile" type="file" accept="image/*"></label>
+      <span id="coverName" class="hint">none yet</span>
+    </div>
+    <div class="file-row">
+      <label class="file">Song file<input id="audioFile" type="file" accept="audio/*,video/*"></label>
+      <span id="audioName" class="hint">none yet (a demo beat plays)</span>
+    </div>
+    <div class="row">
+      <label>Length shown <input id="durationOverride" type="text" placeholder="auto" size="6"></label>
+      <label class="check"><input id="liked" type="checkbox"> Liked ♥</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lyrics</h2>
+    <textarea id="lyrics" rows="9" spellcheck="false" placeholder="[00:17.40] First line&#10;[00:26.47] Second line&#10;&#10;…or paste plain lines and use Tap sync"></textarea>
+    <div class="buttons">
+      <button id="findLyrics" type="button">Find synced lyrics</button>
+      <button id="tapSync" type="button">Tap sync</button>
+    </div>
+    <label>Timing <input id="offset" type="range" min="-3" max="3" step="0.05"> <output id="offsetOut"></output></label>
+    <p id="lyricsStatus" class="hint"></p>
+  </section>
+
+  <section>
+    <h2>View</h2>
+    <div class="seg" id="viewSeg">
+      <button type="button" data-view="manual">Manual</button>
+      <button type="button" data-view="auto">Auto (follows the lyrics)</button>
+    </div>
+    <div id="autoOpts">
+      <p class="hint">Music only → Player. When the singing starts → this view:</p>
+      <div class="seg" id="vocalSeg">
+        <button type="button" data-vocal="playerLyrics">Player + lyrics</button>
+        <button type="button" data-vocal="lyrics">Lyrics</button>
+      </div>
+    </div>
+    <div class="seg" id="layoutSeg">
+      <button type="button" data-layout="player">1 · Player</button>
+      <button type="button" data-layout="playerLyrics">2 · Player + lyrics</button>
+      <button type="button" data-layout="lyrics">3 · Lyrics</button>
+    </div>
+    <p id="viewStatus" class="hint"></p>
+  </section>
+
+  <section>
+    <h2>Look</h2>
+    <div class="seg" id="bgSeg">
+      <button type="button" data-bg="noir">Noir sky</button>
+      <button type="button" data-bg="cover">Cover glow</button>
+    </div>
+    <div class="row">
+      <label class="inline">Accent <input id="accent" type="color"></label>
+      <button id="accentFromCover" type="button">From cover</button>
+      <button id="accentReset" type="button">Purple</button>
+    </div>
+    <label>Beat reaction <input id="sensitivity" type="range" min="0.4" max="2" step="0.05"> <output id="sensOut"></output></label>
+    <label class="check"><input id="showGuides" type="checkbox"> Show where Reels/TikTok buttons cover the video (not recorded)</label>
+  </section>
+
+  <section>
+    <h2>Show</h2>
+    <label>Top label <input id="topLabel" type="text" autocomplete="off" placeholder="(none)"></label>
+    <div class="checks">
+      <label class="check"><input id="show_topLabel" type="checkbox"> Top label</label>
+      <label class="check"><input id="show_topIcons" type="checkbox"> Moon + equalizer</label>
+      <label class="check"><input id="show_album" type="checkbox"> Album name</label>
+      <label class="check"><input id="show_heart" type="checkbox"> Heart</label>
+      <label class="check"><input id="show_shuffleRepeat" type="checkbox"> Shuffle + repeat</label>
+      <label class="check"><input id="show_bottomRow" type="checkbox"> Devices + queue</label>
+      <label class="check"><input id="show_coverBeat" type="checkbox"> Cover moves with beat</label>
+      <label class="check"><input id="show_controlsBeat" type="checkbox"> Buttons glow with beat</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Record</h2>
+    <div class="row">
+      <label>Start at <input id="recStart" type="text" size="6" placeholder="0:00"></label>
+      <label>Length <input id="clipLength" type="text" size="6" placeholder="whole song"></label>
+    </div>
+    <p class="hint">Length empty = keeps going until the song ends or you press Stop / Esc.
+      Or type seconds (45) or m:ss (1:30) to stop there by itself.</p>
+    <label class="check"><input id="withAudio" type="checkbox"> Put the song inside the video file</label>
+    <p class="hint seg-label">Save as</p>
+    <div class="seg" id="saveSeg">
+      <button type="button" data-format="mp4">MP4</button>
+      <button type="button" data-format="mov">MOV</button>
+      <button type="button" data-format="webm">WebM (raw)</button>
+    </div>
+    <p id="saveHint" class="hint">MP4 works everywhere (TikTok, Instagram, YouTube, phones).</p>
+    <p class="hint">Off = silent video. Add the song in Instagram/TikTok and start it at the same time the
+      player shows, so it's licensed and never muted.</p>
+    <div class="buttons">
+      <button id="previewClip" type="button">▶ Preview clip</button>
+      <button id="record" type="button" class="rec">● Record</button>
+    </div>
+    <p id="recStatus" class="hint"></p>
+  </section>
+
+  <section class="keys hint">
+    <b>Keys</b> (when not typing): Space play/pause · 1 2 3 switch view (also while recording) ·
+    A auto view on/off · ← → 5 s · Esc stop
+  </section>
+  <p class="hint about">Player Reel is free and open source:
+    <a href="https://github.com/WHenIMHIGH/player-reel" target="_blank" rel="noopener">github.com/WHenIMHIGH/player-reel</a></p>
+</aside>
+
+<main id="stage">
+  <div id="frame">
+    <canvas id="view" width="1080" height="1920"></canvas>
+    <div id="guideLayer" hidden>
+      <div class="gz gz-top"><span>app header</span></div>
+      <div class="gz gz-right"><span>like · comment · share</span></div>
+      <div class="gz gz-bottom"><span>caption · username · sound</span></div>
+    </div>
+    <div id="recBadge">● REC</div>
+  </div>
+  <div id="transport">
+    <button id="playBtn" type="button" aria-label="Play">▶</button>
+    <span id="tNow">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span id="tDur">0:00</span>
+  </div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# recordings made while testing
+*.webm
+*.mp4
+*.mov
